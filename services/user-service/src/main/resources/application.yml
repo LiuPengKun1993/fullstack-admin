@@ -1,0 +1,30 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/user_service?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    username: ${MYSQL_USER:app}
+    password: ${MYSQL_PASSWORD:app}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  jackson:
+    default-property-inclusion: non_null
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:fullstack-admin-jwt-secret-change-me-0123456789}
+    expiration-seconds: ${APP_JWT_EXPIRATION_SECONDS:7200}
+
+logging:
+  level:
+    root: INFO
+    com.example.userservice: INFO

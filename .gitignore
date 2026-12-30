@@ -1,0 +1,13 @@
+target/
+**/target/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+logs/
+*.log
+web-admin/node_modules/
+web-admin/dist/
+.env
+.env.local
+*.pid

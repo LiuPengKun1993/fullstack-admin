@@ -1,0 +1,38 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/order_service?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    username: ${MYSQL_USER:app}
+    password: ${MYSQL_PASSWORD:app}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
+      connect-timeout: 2s
+  jackson:
+    default-property-inclusion: non_null
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:fullstack-admin-jwt-secret-change-me-0123456789}
+    expiration-seconds: ${APP_JWT_EXPIRATION_SECONDS:7200}
+  cache:
+    redis-enabled: ${ORDER_CACHE_REDIS_ENABLED:true}
+
+logging:
+  level:
+    root: INFO
+    com.example.orderservice: INFO
